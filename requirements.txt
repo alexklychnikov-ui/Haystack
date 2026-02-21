@@ -1,0 +1,10 @@
+openai
+python-dotenv
+pinecone
+pyTelegramBotAPI
+haystack-ai
+sentence-transformers
+pinecone-haystack
+requests
+docstring-parser
+jsonschema

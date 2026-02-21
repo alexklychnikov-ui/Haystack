@@ -1,0 +1,65 @@
+[2025-11-21] Версионный лог. Промт: агент-помощник в Telegram (PyTelegramBotAPI), Pinecone для контекста по косинусному сходству, инструменты: факт о собаках (Dog API), картинка собаки + описание породы (OpenAI Vision). План: requirements, кастомные компоненты, Pinecone+контекст, Agent, Telegram, лог.
+[2025-11-21] Сделано: requirements.txt — haystack-ai, sentence-transformers, pinecone-haystack, requests, docstring-parser. hay-telegram-bot.py — DogFactTool (dogapi.dog v2), DogImageDescribeTool (dog.ceo + OpenAI gpt-4o-mini vision), PineconeDocumentStore (cosine, dim=384), контекст по user_id и query_embedding, Agent с двумя инструментами, telebot /start и on_message, сохранение реплик в Pinecone с эмбеддингами, WORK_LOG append при старте и сообщениях.
+[2026-02-21T10:51:21.060250] Start: загрузка .env и инициализация Pinecone + embedders
+[2026-02-21T10:51:47.733894] Agent и Pinecone готовы
+[2026-02-21T10:51:47.735094] Polling started
+[2026-02-21T10:52:21.105836] Message from user_id=504294694: какие породы ты знаешь...
+[2026-02-21T10:52:21.149516] Error: Invalid filter syntax. See https://docs.haystack.deepset.ai/docs/metadata-filtering for details.
+[2026-02-21T10:55:16.632922] Message from user_id=504294694: Привет...
+[2026-02-21T10:55:16.657151] Error: Invalid filter syntax. See https://docs.haystack.deepset.ai/docs/metadata-filtering for details.
+[2026-02-21T10:57:37.887615] Start: загрузка .env и инициализация Pinecone + embedders
+[2026-02-21T10:57:44.805988] Agent и Pinecone готовы
+[2026-02-21T10:57:44.806865] Polling started
+[2026-02-21T11:00:29.416072] Start: загрузка .env и инициализация Pinecone + embedders
+[2026-02-21T11:00:36.395333] Agent и Pinecone готовы
+[2026-02-21T11:00:36.396282] Polling started
+[2026-02-21T11:01:51.365982] Message from user_id=504294694: привет...
+[2026-02-21T11:01:56.457421] Reply sent
+[2026-02-21T11:01:56.800631] Error: (400)
+Reason: Bad Request
+HTTP response headers: HTTPHeaderDict({'Date': 'Sat, 21 Feb 2026 03:01:56 GMT', 'Content-Type': 'application/json', 'Content-Length': '103', 'Connection': 'keep-alive', 'x-pinecone-request-latency-ms': '120', 'x-envoy-upstream-service-time': '120', 'x-pinecone-response-duration-ms': '122', 'server': 'envoy'})
+HTTP response body: {"code":3,"message":"Vector dimension 384 does not match the dimension of the index 1536","details":[]}
+
+[2026-02-21T11:06:36.740105] Start: загрузка .env и инициализация Pinecone + embedders
+[2026-02-21T11:06:40.299295] Agent и Pinecone готовы
+[2026-02-21T11:06:40.300139] Polling started
+[2026-02-21T11:07:15.117528] Message from user_id=504294694: привет...
+[2026-02-21T11:07:24.256811] Reply sent
+[2026-02-21T11:08:05.839320] Message from user_id=504294694: Какой подарок посоветуешь мне на 23 февраля...
+[2026-02-21T11:08:10.723606] Reply sent
+[2026-02-21T11:09:06.000846] Message from user_id=504294694: Вообще-то я домосед, какую породу собак посоветуешь...
+[2026-02-21T11:09:10.750965] Reply sent
+[2026-02-21T11:09:58.650138] Message from user_id=504294694: Каплан это что такое можно подробнее или фото...
+[2026-02-21T11:10:10.113096] Reply sent
+[2026-02-21T11:10:56.463131] Message from user_id=504294694: мне нужно менее подвижные я же ведь домосед...
+[2026-02-21T11:11:06.737220] Reply sent
+[2026-02-21T11:21:15.441164] Start: загрузка .env и инициализация Pinecone + embedders
+[2026-02-21T11:21:19.143325] Agent и Pinecone готовы
+[2026-02-21T11:21:19.144089] Polling started
+[2026-02-21T11:22:55.728191] [run] user_id=504294694 chat_id=504294694 query_len=42 query='Мопсы они же небольшие, какой размер у них'...
+[2026-02-21T11:22:56.780417] [run] user_id=504294694 embed done in 1.05s
+[2026-02-21T11:23:00.344579] [retrieve] user_id=504294694 found 10 docs (top_k=15)
+[2026-02-21T11:23:00.344888] [retrieve] user_id=504294694 context: 10 docs, 1643 chars, timestamp range [1771643244.2569354, 1771643466.747745]
+[2026-02-21T11:23:19.263110] [run] user_id=504294694 agent done in 22.48s messages=8 reply_len=440
+[2026-02-21T11:23:20.875130] [run] user_id=504294694 stored 2 docs in 1.61s total_run=25.15s
+[2026-02-21T11:23:53.408734] [run] user_id=504294694 chat_id=504294694 query_len=29 query='как часто их нужно выгуливать'...
+[2026-02-21T11:23:54.176926] [run] user_id=504294694 embed done in 0.77s
+[2026-02-21T11:23:54.682441] [retrieve] user_id=504294694 found 12 docs (top_k=15)
+[2026-02-21T11:23:54.682652] [retrieve] user_id=504294694 context: 12 docs, 2142 chars, timestamp range [1771643244.2569354, 1771644199.4380677]
+[2026-02-21T11:23:56.945485] [run] user_id=504294694 agent done in 2.77s messages=3 reply_len=368
+[2026-02-21T11:23:59.008644] [run] user_id=504294694 stored 2 docs in 2.06s total_run=5.60s
+[2026-02-21T11:26:31.333093] Start: загрузка .env и инициализация Pinecone + embedders
+[2026-02-21T11:26:35.087270] Agent и Pinecone готовы
+[2026-02-21T11:26:35.088141] Polling started
+[2026-02-21T11:26:54.020154] [run] user_id=504294694 chat_id=504294694 query_len=31 query='какая сегодня погода в иркутске'...
+[2026-02-21T11:26:55.585080] [run] user_id=504294694 embed done in 1.57s
+[2026-02-21T11:26:58.880637] [retrieve] user_id=504294694 found 14 docs (top_k=15)
+[2026-02-21T11:26:58.880866] [retrieve] user_id=504294694 context: 14 docs, 2556 chars, timestamp range [1771643244.2569354, 1771644237.796567]
+[2026-02-21T11:27:00.540672] [run] user_id=504294694 agent done in 4.96s messages=3 reply_len=218
+[2026-02-21T11:27:02.712891] [run] user_id=504294694 stored 2 docs in 2.17s total_run=8.69s
+[2026-02-21T11:28:13.775766] [run] user_id=504294694 chat_id=504294694 query_len=43 query='а какая у нас обычно погода в конце февраля'...
+[2026-02-21T11:28:15.005452] [run] user_id=504294694 embed done in 1.23s
+[2026-02-21T11:28:17.354946] [retrieve] user_id=504294694 found 15 docs (top_k=15)
+[2026-02-21T11:28:17.355173] [retrieve] user_id=504294694 context: 15 docs, 2371 chars, timestamp range [1771643244.2569354, 1771644421.3951974]
+[2026-02-21T11:28:19.248662] [run] user_id=504294694 agent done in 4.24s messages=3 reply_len=287
+[2026-02-21T11:28:21.614991] [run] user_id=504294694 stored 2 docs in 2.37s total_run=7.84s
